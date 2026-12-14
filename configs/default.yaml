@@ -1,0 +1,18 @@
+# Every choice that can change a result lives here. Change it here and the config hash changes.
+seed: 42
+data:
+  csv: data/WA_Fn-UseC_-HR-Employee-Attrition.csv
+  outcome: Attrition
+  positive_label: "Yes"
+  drop_constant: true
+  drop_columns: [EmployeeNumber]
+split:
+  locked_test_size: 0.20
+cv:
+  outer_splits: 5
+  outer_repeats: 5
+  inner_splits: 4
+  primary_metric: average_precision
+model:
+  C_grid: [0.01, 0.1, 1.0]
+output_dir: outputs

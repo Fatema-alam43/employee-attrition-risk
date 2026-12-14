@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "attrition-risk"
+version = "0.1.0"
+description = "Leakage-free nested cross-validation for employee attrition risk (research code)"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas", "scikit-learn", "pyyaml", "scipy"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+attrition = "attrition.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
