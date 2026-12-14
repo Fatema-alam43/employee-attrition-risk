@@ -8,6 +8,8 @@ A small research package for the employee attrition risk study. The notebook sta
 - `src/attrition/model.py` builds the pipeline. Every learned step sits inside it.
 - `src/attrition/cv.py` runs repeated nested cross-validation (5 x 5 outer, 4 inner).
 - `src/attrition/leakage.py` and `tests/` check that nothing is fitted on validation or test rows.
+- `src/attrition/calibration.py` has calibration in the large, slope, intercept, ECE and a sigmoid calibrator.
+- `src/attrition/conformal.py` has conformal risk control for the flag threshold.
 - `src/attrition/cli.py` is the command line entry point.
 
 ## Run it
@@ -22,4 +24,4 @@ Put the IBM file at `data/WA_Fn-UseC_-HR-Employee-Attrition.csv`. The result goe
 `requirements.lock` is produced with `pip freeze > requirements.lock` on the machine that produced the paper results. Commit it with the results.
 
 ## Still to move over from the notebook
-Calibration, conformal checks, the policy study, the fairness audit and the explanation checks. Move one at a time and add a test with each move.
+The policy study, the fairness audit and the explanation checks. Move one at a time and add a test with each move.
