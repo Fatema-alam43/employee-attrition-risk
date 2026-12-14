@@ -10,6 +10,8 @@ A small research package for the employee attrition risk study. The notebook sta
 - `src/attrition/leakage.py` and `tests/` check that nothing is fitted on validation or test rows.
 - `src/attrition/calibration.py` has calibration in the large, slope, intercept, ECE and a sigmoid calibrator.
 - `src/attrition/conformal.py` has conformal risk control for the flag threshold.
+- `src/attrition/stats.py` has the corrected confidence interval, the corrected paired test and the equivalence test.
+- `src/attrition/fairness.py` has recall, false positive rate and selection rate by group at a fixed capacity, with a bootstrap gap.
 - `src/attrition/cli.py` is the command line entry point.
 
 ## Run it
@@ -24,4 +26,4 @@ Put the IBM file at `data/WA_Fn-UseC_-HR-Employee-Attrition.csv`. The result goe
 `requirements.lock` is produced with `pip freeze > requirements.lock` on the machine that produced the paper results. Commit it with the results.
 
 ## Still to move over from the notebook
-The policy study, the fairness audit and the explanation checks. Move one at a time and add a test with each move.
+The policy study and the explanation checks. Move one at a time and add a test with each move.
